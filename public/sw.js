@@ -6,7 +6,7 @@ const PAGES = ["./", "./endless/", "./timeattack/"];
 // インストール時に全ページと、各ページが参照する JS/CSS/アイコン等をまとめて取得する
 async function precache() {
   const cache = await caches.open(CACHE);
-  const urls = new Set(["./manifest.webmanifest", "./favicon.svg"].map((u) => new URL(u, location).href));
+  const urls = new Set(["./manifest.webmanifest", "./favicon.svg", "./icon-192.png", "./icon-512.png"].map((u) => new URL(u, location).href));
   for (const page of PAGES) {
     const url = new URL(page, location).href;
     const res = await fetch(url);
